@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#b94a24">
+  <title>NewsWave — हिंदी न्यूज़ रेडियो</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">📻</span>
+    <div>
+      <h1>NewsWave</h1>
+      <p class="sub">हिंदी न्यूज़ रेडियो</p>
+    </div>
+  </div>
+  <p class="date" id="today"></p>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="मुख्य मेनू">
+  <button class="tab active" role="tab" data-tab="news"  aria-selected="true"><span class="ic">📰</span><span>खबरें</span></button>
+  <button class="tab"        role="tab" data-tab="radio" aria-selected="false"><span class="ic">📻</span><span>रेडियो</span></button>
+  <button class="tab"        role="tab" data-tab="tv"    aria-selected="false"><span class="ic">📺</span><span>लाइव टीवी</span></button>
+</nav>
+
+<main>
+
+  <!-- ───────── NEWS ───────── -->
+  <section id="panel-news" class="panel active" role="tabpanel">
+    <button id="readBtn" class="hero-btn" type="button">
+      <span class="hero-ic" id="readIc">▶</span>
+      <span class="hero-tx">
+        <strong id="readTx">आज की खबरें सुनिए</strong>
+        <small id="readSub">एक बटन दबाइए, खबरें बोलकर सुनाई जाएँगी</small>
+      </span>
+    </button>
+
+    <div class="row-head">
+      <h2>आज की ताज़ा खबरें</h2>
+      <button id="refreshBtn" class="small-btn" type="button">🔄 नई खबरें</button>
+    </div>
+    <p id="newsMeta" class="meta"></p>
+    <ol id="newsList" class="news-list" aria-live="polite"></ol>
+  </section>
+
+  <!-- ───────── RADIO ───────── -->
+  <section id="panel-radio" class="panel" role="tabpanel" hidden>
+    <h2>एफ़एम रेडियो <span class="chip">24 घंटे · खबरें और गाने</span></h2>
+
+    <h3 class="grp">📰 समाचार</h3>
+    <div class="grid" id="gridNews"></div>
+
+    <h3 class="grp">🎵 गाने और मनोरंजन</h3>
+    <div class="grid" id="gridSongs"></div>
+
+    <h3 class="grp">🔎 कोई और स्टेशन खोजें</h3>
+    <form id="searchForm" class="search" autocomplete="off">
+      <input id="searchInput" type="search" placeholder="स्टेशन का नाम लिखिए, जैसे Radio Mirchi" aria-label="स्टेशन खोजें">
+      <button type="submit" class="small-btn">खोजें</button>
+    </form>
+    <p id="searchMsg" class="meta"></p>
+    <div class="grid" id="gridSearch"></div>
+  </section>
+
+  <!-- ───────── TV ───────── -->
+  <section id="panel-tv" class="panel" role="tabpanel" hidden>
+    <h2>लाइव टीवी</h2>
+    <div class="grid" id="gridTv"></div>
+    <p class="meta">अगर प्लेयर न खुले तो “चैनल की साइट पर खोलें” दबाइए।</p>
+  </section>
+
+</main>
+
+<!-- Mini player: stays visible on every tab -->
+<div id="mini" class="mini" hidden>
+  <div class="mini-info">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    <div>
+      <strong id="miniName">—</strong>
+      <small><span id="miniState">चल रहा है</span> <a id="miniDirect" target="_blank" rel="noopener" hidden>आकाशवाणी पर खोलें</a></small>
+    </div>
+  </div>
+  <button id="miniStop" class="stop-btn" type="button">⏹ बंद करें</button>
+</div>
+
+<!-- TV overlay -->
+<div id="tvOverlay" class="overlay" hidden>
+  <div class="ov-bar">
+    <strong id="tvTitle"></strong>
+    <a id="tvDirect" class="small-btn" target="_blank" rel="noopener">चैनल की साइट पर खोलें</a>
+    <button id="tvClose" class="stop-btn" type="button">✕ बंद करें</button>
+  </div>
+  <iframe id="tvFrame" title="लाइव टीवी" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+
+<audio id="radioAudio" preload="none"></audio>
+<audio id="ttsAudio" preload="none" referrerpolicy="no-referrer"></audio>
+
+<noscript><p style="padding:2rem;font-size:1.5rem">इस ऐप को चलाने के लिए JavaScript चालू करें।</p></noscript>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

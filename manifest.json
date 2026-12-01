@@ -1,0 +1,15 @@
+{
+  "name": "NewsWave — हिंदी न्यूज़ रेडियो",
+  "short_name": "NewsWave",
+  "description": "हिंदी खबरें, एफ़एम रेडियो और लाइव टीवी — एक टैप में",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff6ea",
+  "theme_color": "#b94a24",
+  "lang": "hi",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
